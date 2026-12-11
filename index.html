@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pot Soil Mix Calculator – how much potting mix for your pots (litres)</title>
+<meta name="description" content="Free pot soil calculator. Enter pot size in inches and number of pots to get the litres of potting mix and how much garden soil, compost, cocopeat and sand to mix.">
+<style>
+:root{--brand:#2E7D32;--brand2:#E08A00;--ink:#1f2333;--muted:#5f6368;--line:#e3e5ea;--bg:#f6f8f6;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.gt{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+.gt h1{font-size:1.7rem;line-height:1.25;margin:.2em 0 .3em;color:var(--brand)}
+.gt .lead{color:var(--muted);margin:0 0 18px}
+.gt .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.gt label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+.gt .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.gt input,.gt select{width:100%;padding:10px 12px;font:inherit;border:1px solid #cfd4dc;border-radius:9px;background:#fff}
+.gt input:focus,.gt select:focus{outline:2px solid var(--brand);outline-offset:1px}
+.gt .big{font-size:2.4rem;font-weight:800;color:var(--brand);line-height:1.1}
+.gt .note{font-size:.88rem;color:var(--muted)}
+.gt table{width:100%;border-collapse:collapse;font-size:.95rem}.gt th,.gt td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.gt td.n{text-align:right;font-variant-numeric:tabular-nums}
+.gt .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:10px 0}
+.gt .mix input{width:80px;padding:6px 8px}
+.gt a{color:var(--brand)}
+.gt .shop{display:flex;gap:10px;flex-wrap:wrap}.gt .btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:9px}
+.gt .btn.alt{background:var(--brand2)}
+.gt .hide{display:none}
+@media print{.gt .noprint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="gt" id="soil-tool">
+  <h1>Pot Soil Mix Calculator</h1>
+  <p class="lead">Know exactly how much potting mix to buy or make. Enter your pot size and number of pots, choose a mix for your plant, and get litres of garden soil, compost, cocopeat and sand.</p>
+
+  <div class="card">
+    <div class="row">
+      <div><label for="shape">Pot shape</label>
+        <select id="shape"><option value="round">Round pot / grow bag</option><option value="square">Square pot</option><option value="rect">Rectangular planter / trough</option></select></div>
+      <div id="topBox"><label for="top" id="topLbl">Top width (inch)</label><input id="top" type="number" min="1" step="0.5" value="12" inputmode="decimal"></div>
+      <div id="botBox"><label for="bot" id="botLbl">Bottom width (inch)</label><input id="bot" type="number" min="1" step="0.5" value="10" inputmode="decimal"></div>
+      <div id="lenBox" class="hide"><label for="len">Length (inch)</label><input id="len" type="number" min="1" step="0.5" value="24" inputmode="decimal"></div>
+      <div><label for="ht">Height (inch)</label><input id="ht" type="number" min="1" step="0.5" value="11" inputmode="decimal"></div>
+      <div><label for="cnt">Number of pots</label><input id="cnt" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+    </div>
+    <p class="note">Measure inside the pot. Grow bags: use the same number for top and bottom. Pots are filled to 1 inch below the rim.</p>
+    <div class="row" style="margin-top:10px">
+      <div><label for="mix">Plant type / mix</label><select id="mix"></select></div>
+      <div><label for="bag">Bag size you will buy (litres)</label><input id="bag" type="number" min="1" step="1" value="10" inputmode="numeric"></div>
+    </div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <div class="big" id="outL">–</div>
+    <div>litres of potting mix in total (<span id="outEach"></span> per pot)</div>
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <table class="mix"><thead><tr><th>Ingredient</th><th>Share %</th><th style="text-align:right">Litres</th><th style="text-align:right">Bags</th></tr></thead><tbody id="mixRows"></tbody></table>
+    <p class="note" id="sumNote"></p>
+  </div>
+
+  <div class="card">
+    <b>Quick chart: potting mix per pot</b>
+    <table><thead><tr><th>Pot / grow bag size</th><th style="text-align:right">Approx. litres</th></tr></thead><tbody id="chart"></tbody></table>
+    <p class="note">Round pots with the bottom 2 inches narrower than the top and height about equal to the top width, filled to 1 inch below the rim. Grow bags (straight sides) hold a little more.</p>
+  </div>
+
+  <div class="card noprint" id="shopBox">
+    <b>Need plants, pots or potting mix?</b>
+    <div class="shop" style="margin-top:8px">
+      <a class="btn" href="https://krisikart.com/product-category/plant-nursery/" data-site="krisikart.com">Shop at Krisikart</a>
+      <a class="btn alt" href="https://nursery-plant.com/product-category/garden-items/" data-site="nursery-plant.com">Shop at Nursery Plant</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>About the mixes</b>
+    <p class="note">The mixes are common home-garden starting points, not fixed rules. You can change every percentage. Always use a pot with drainage holes. Heavy clay garden soil needs more sand or cocopeat; very sandy soil needs more compost. Volume maths: round pots are treated as a cone frustum, V = πh(R² + Rr + r²)/3; square pots as a square frustum. 1 litre = 61.02 cubic inches.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var MIX={
+    general:["Flowering plants & vegetables",{"Garden soil":40,"Compost / vermicompost":30,"Cocopeat":20,"Sand":10}],
+    fruit:["Fruit plants in big pots",{"Garden soil":50,"Compost / vermicompost":30,"Sand":10,"Cocopeat":10}],
+    indoor:["Indoor foliage plants",{"Cocopeat":40,"Compost / vermicompost":30,"Garden soil":20,"Perlite":10}],
+    succulent:["Cactus & succulents",{"Garden soil":30,"Coarse sand":40,"Compost / vermicompost":15,"Perlite / brick pieces":15}],
+    herbs:["Herbs & tulsi",{"Garden soil":40,"Compost / vermicompost":30,"Cocopeat":20,"Sand":10}],
+    seedling:["Seed raising / microgreens",{"Cocopeat":60,"Vermicompost":30,"Perlite":10}]
+  };
+  var COL=["#6d4c41","#2E7D32","#c8a165","#e0c27a","#9e9e9e","#8d6e63"];
+  var $=function(id){return document.getElementById(id)},root=$("soil-tool"),sel=$("mix"),custom={};
+  Object.keys(MIX).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=MIX[k][0];sel.appendChild(o);});
+  var q=new URLSearchParams(location.search);if(q.get("mix")&&MIX[q.get("mix")])sel.value=q.get("mix");
+  var L_PER_IN3=1/61.0237;
+  function vol(shape,a,b,len,h){var hf=Math.max(0,h-1);if(hf<=0)return 0;
+    // width shrinks linearly with height; use the frustum up to the fill height
+    var aF=b+(a-b)*(hf/h);
+    if(shape==="round"){var R=aF/2,r=b/2;return Math.PI*hf*(R*R+R*r+r*r)/3*L_PER_IN3;}
+    if(shape==="square"){return hf*(aF*aF+aF*b+b*b)/3*L_PER_IN3;}
+    return len*hf*(aF+b)/2*L_PER_IN3;}
+  function fmt(n,d){return n.toLocaleString("en-IN",{maximumFractionDigits:d==null?1:d})}
+  function rowsFor(k){return custom[k]||Object.assign({},MIX[k][1]);}
+  function render(){
+    var shape=$("shape").value;
+    $("lenBox").classList.toggle("hide",shape!=="rect");
+    $("topLbl").textContent=shape==="round"?"Top diameter (inch)":"Top width (inch)";
+    $("botLbl").textContent=shape==="round"?"Bottom diameter (inch)":"Bottom width (inch)";
+    var a=+$("top").value||0,b=+$("bot").value||0,len=+$("len").value||0,h=+$("ht").value||0,n=Math.max(1,Math.round(+$("cnt").value||1)),bag=+$("bag").value||0;
+    if(b>a){var t=a;a=b;b=t;}
+    var each=vol(shape,a,b,len,h),tot=each*n;
+    $("outL").textContent=fmt(tot);$("outEach").textContent=fmt(each)+" L";
+    var mix=rowsFor(sel.value),keys=Object.keys(mix),sum=keys.reduce(function(s,k){return s+(+mix[k]||0)},0),html="",bar="";
+    keys.forEach(function(k,i){var pc=+mix[k]||0,l=sum?tot*pc/sum:0;
+      html+='<tr><td>'+k+'</td><td><input type="number" min="0" max="100" step="5" data-k="'+k+'" value="'+pc+'" aria-label="'+k+' percent"></td><td class="n">'+fmt(l)+' L</td><td class="n">'+(bag?fmt(Math.ceil(l/bag*10)/10):"–")+'</td></tr>';
+      bar+='<span style="width:'+(sum?pc/sum*100:0)+'%;background:'+COL[i%COL.length]+'" title="'+k+'"></span>';});
+    $("mixRows").innerHTML=html;$("bar").innerHTML=bar;
+    $("sumNote").textContent=(sum!==100?"Your shares add up to "+sum+"%; litres are scaled to 100%. ":"")+"Bags are counted for a "+bag+" L bag. Buy about 10% extra, because mix settles after the first watering.";
+  }
+  function chart(){var sizes=[6,8,10,12,14,16,18,24],h="";
+    sizes.forEach(function(d){var v=vol("round",d,Math.max(1,d-2),0,d),g=vol("round",d,d,0,d);
+      h+='<tr><td>'+d+' inch pot · '+d+'×'+d+' inch grow bag</td><td class="n">'+fmt(v)+' L · '+fmt(g)+' L</td></tr>';});
+    $("chart").innerHTML=h;}
+  $("mixRows").addEventListener("input",function(e){if(e.target.dataset.k){var k=sel.value;custom[k]=rowsFor(k);custom[k][e.target.dataset.k]=+e.target.value||0;
+    var pos=e.target.dataset.k;render();var el=document.querySelector('#mixRows input[data-k="'+pos+'"]');if(el){el.focus();var v=el.value;el.value="";el.value=v;}}});
+  root.addEventListener("change",function(e){if(!e.target.dataset.k)render();});
+  ["top","bot","len","ht","cnt","bag"].forEach(function(i){$(i).addEventListener("input",render);});
+  var host=location.hostname.replace(/^www\./,"");
+  document.querySelectorAll("#shopBox [data-site]").forEach(function(a){if(/krisikart\.com|nursery-plant\.com/.test(host)&&a.dataset.site!==host)a.remove();});
+  chart();render();
+})();
+</script>
+</body>
+</html>
